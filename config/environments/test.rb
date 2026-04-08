@@ -10,6 +10,7 @@ Rails.application.configure do
   config.active_support.disallowed_deprecation = :raise
   config.active_support.disallowed_deprecation_warnings = []
 
+  config.active_job.queue_adapter = :test
   config.action_mailer.delivery_method = :test
   config.action_mailer.raise_delivery_errors = false
 end
