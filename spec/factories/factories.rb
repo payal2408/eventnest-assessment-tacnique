@@ -2,16 +2,16 @@ FactoryBot.define do
   factory :user do
     name { Faker::Name.name }
     email { Faker::Internet.unique.email }
-    password { "password123" }
-    password_confirmation { "password123" }
-    role { "attendee" }
+    password { 'password123' }
+    password_confirmation { 'password123' }
+    role { 'attendee' }
 
     trait :organizer do
-      role { "organizer" }
+      role { 'organizer' }
     end
 
     trait :admin do
-      role { "admin" }
+      role { 'admin' }
     end
   end
 
@@ -22,9 +22,9 @@ FactoryBot.define do
     city { Faker::Address.city }
     starts_at { 2.weeks.from_now }
     ends_at { 2.weeks.from_now + 3.hours }
-    status { "published" }
+    status { 'published' }
     category { %w[music conference workshop sports].sample }
-    association :user, factory: [:user, :organizer]
+    association :user, factory: %i[user organizer]
 
     before(:create) do |event|
       event.class.skip_callback(:save, :before, :geocode_venue, raise: false)
@@ -38,7 +38,7 @@ FactoryBot.define do
   end
 
   factory :ticket_tier do
-    name { "General Admission" }
+    name { 'General Admission' }
     price { 29.99 }
     quantity { 100 }
     sold_count { 0 }
@@ -48,7 +48,7 @@ FactoryBot.define do
   factory :order do
     association :user
     association :event
-    status { "pending" }
+    status { 'pending' }
     total_amount { 59.98 }
     confirmation_number { "EVN-#{SecureRandom.hex(4).upcase}" }
 
@@ -81,7 +81,12 @@ FactoryBot.define do
   factory :payment do
     association :order
     amount { 59.98 }
-    status { "pending" }
-    provider { "stripe" }
+    status { 'pending' }
+    provider { 'stripe' }
+  end
+
+  factory :bookmark do
+    association :user, role: 'attendee'
+    association :event
   end
 end

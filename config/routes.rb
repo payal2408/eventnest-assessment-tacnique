@@ -6,7 +6,12 @@ Rails.application.routes.draw do
 
       resources :events do
         resources :ticket_tiers, only: [:index, :create, :update, :destroy]
+        resource :bookmark, only: [:create, :destroy] do
+          get :count, on: :collection
+        end
       end
+
+      resources :bookmarks, only: [:index]
 
       resources :orders, only: [:index, :show, :create] do
         member do

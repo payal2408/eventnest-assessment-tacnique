@@ -7,7 +7,7 @@ module Api
         events = Event.published.upcoming
 
         if params[:search].present?
-          events = events.where("title LIKE '%#{params[:search]}%' OR description LIKE '%#{params[:search]}%'")
+          events = events.where("title ILIKE :q OR description ILIKE :q", q: "%#{params[:search]}%")
         end
 
         if params[:category].present?
